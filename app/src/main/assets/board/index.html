@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>Hold My Beer · Beeradise</title>
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<div id="stage" class="stage">
+
+  <header class="title-row">
+    <h1>BEER<span>ADISE</span></h1>
+    <p id="subhead" class="sub">50 self-pour taps<br>Pay by the ounce</p>
+    <div class="title-right">
+      <div id="clock" class="clock"></div>
+      <div id="pager" class="pager"></div>
+    </div>
+  </header>
+
+  <main id="board" class="board">
+    <div id="taps" class="taps"></div>
+    <div id="empty" class="empty" hidden>We're swapping kegs right now. Check back in a few!</div>
+  </main>
+
+  <aside class="promo">
+    <img class="promo-logo" src="hmb-logo.png" alt="Hold My Beer">
+    <div class="photo"><img src="trailer.jpg" alt="Hold My Beer mobile axe throwing trailer lit up at night"></div>
+    <div class="promo-text">
+      <p class="kicker">Now booking</p>
+      <h2>Rent our mobile<br>axe trailer</h2>
+      <p class="pitch">We bring the bullseye to your party, office or festival. Fully staffed with coaches.</p>
+    </div>
+    <div class="qr"><img src="qr.png" alt="QR code to holdmybeerkenosha.com/mobile-axe-throwing"><span>Scan for info &amp; booking</span></div>
+  </aside>
+
+  <footer class="foot">
+    <div class="crowler">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 1.5h8V4l1.2 1.4V20a2.5 2.5 0 0 1-2.5 2.5H9.3A2.5 2.5 0 0 1 6.8 20V5.4L8 4V1.5Zm1 7v9h6v-9H9Z" fill="currentColor" fill-rule="evenodd"/></svg>
+      <span><b>Crowler fills on every tap</b> · 32 oz · $2 can + whatever you pour</span>
+    </div>
+    <div id="ondeck" class="ondeck" hidden><b>On Deck</b><span id="ondeck-list"></span></div>
+    <div id="status" class="status"><i></i><span>Loading…</span></div>
+  </footer>
+  <div id="progress" class="progress"><div></div></div>
+</div>
+<script src="board.js"></script>
+</body>
+</html>

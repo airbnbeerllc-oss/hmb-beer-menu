@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ================================================================
+   HMB BEER MENU SETTINGS  -  this is the ONLY file you need to edit
+  ================================================================
+   After you change something here and click "Commit changes" on
+   GitHub, a new APK is built for you automatically (about 5 min).
+   Then update the Fire TV (see README, "Updating the app").
+
+   Beers are NOT set here. They come live from the tap admin
+   (holdmybeerkenosha.com/on-tap admin). Change a beer there and
+   the TV shows it within about 30 seconds.
+
+   Tip: if a web address ever contains an "&" character,
+   type it as  &amp;  instead, or the build will fail.
+-->
+<resources>
+
+    <!-- Where the live tap list comes from (the tap admin's public feed) -->
+    <string name="data_url">https://hmb-taps.airbnbeerllc.workers.dev/api/taps</string>
+
+    <!-- Check for tap changes this often (seconds) -->
+    <integer name="update_seconds">30</integer>
+
+    <!-- Beers on each page (6 = the approved design; 5 to 8 all look fine) -->
+    <integer name="beers_per_page">6</integer>
+
+    <!-- Show each page this long (seconds) -->
+    <integer name="page_seconds">7</integer>
+
+    <!-- Reload the whole board this often (minutes). Keeps it fresh all day. -->
+    <integer name="refresh_minutes">60</integer>
+
+    <!-- If the board can't load, try again this often (seconds) -->
+    <integer name="retry_seconds">30</integer>
+
+    <!-- If the app gets closed (not by double-Back), reopen it after this many minutes -->
+    <integer name="watchdog_minutes">2</integer>
+
+    <!-- Lay the board out as a 1920-pixel-wide screen (leave these alone) -->
+    <bool name="force_page_width">true</bool>
+    <integer name="page_width">1920</integer>
+    <bool name="desktop_mode">true</bool>
+
+    <!-- Words and colors on the waiting screen -->
+    <string name="loading_text">Loading the Beeradise menu…</string>
+    <string name="reconnecting_text">Reconnecting…</string>
+    <color name="waiting_screen_background">#14110F</color>
+    <color name="waiting_screen_text">#FFC21A</color>
+
+    <!-- App name on the Fire TV and the exit message -->
+    <string name="app_name">HMB Beer Menu</string>
+    <string name="exit_hint">Press Back again to close the beer menu</string>
+
+</resources>
