@@ -51,7 +51,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
 .pager i.on { background: var(--gold); }
 
 /* ── Beer list ───────────────────── */
-.board { position: absolute; left: 40px; right: 410px; top: 146px; bottom: 96px; display: flex; align-items: flex-start; }
+/* Title ends at 122px, footer starts at 988px: equal room above and below the list */
+.board { position: absolute; left: 40px; right: 410px; top: 136px; bottom: 106px; display: flex; align-items: flex-start; }
 .taps { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(var(--rows), var(--rowH)); transition: opacity .45s ease; }
 .taps.fade { opacity: 0; }
 .empty { width: 100%; margin-top: 260px; text-align: center; font: 400 64px/1.2 var(--f-display); text-transform: uppercase; color: var(--muted); }
@@ -59,7 +60,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
 .tap {
   --gap: calc(46px * var(--k)); --num: calc(70px * var(--k)); --logo: calc(80px * var(--k));
   position: relative; display: flex; align-items: center; min-width: 0;
-  height: calc(var(--rowH) - var(--gap)); margin-bottom: var(--gap);
+  height: calc(var(--rowH) - var(--gap)); margin: calc(var(--gap) / 2) 0;
   background: var(--card); border-radius: 18px; border-left: 6px solid transparent;
   padding: 0 34px 0 26px; gap: calc(30px * var(--k));
 }
