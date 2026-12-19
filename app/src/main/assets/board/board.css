@@ -57,7 +57,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
 .empty { width: 100%; margin-top: 260px; text-align: center; font: 400 64px/1.2 var(--f-display); text-transform: uppercase; color: var(--muted); }
 
 .tap {
-  --gap: calc(28px * var(--k)); --num: calc(70px * var(--k)); --logo: calc(96px * var(--k));
+  --gap: calc(46px * var(--k)); --num: calc(70px * var(--k)); --logo: calc(80px * var(--k));
   position: relative; display: flex; align-items: center; min-width: 0;
   height: calc(var(--rowH) - var(--gap)); margin-bottom: var(--gap);
   background: var(--card); border-radius: 18px; border-left: 6px solid transparent;
@@ -72,23 +72,23 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
 .logo img { width: 100%; height: 100%; object-fit: contain; }
 .logo .ini { font: 400 calc(var(--logo) * .4)/1 var(--f-display); color: var(--char); letter-spacing: .5px; }
 .info { flex: 1; min-width: 0; }
-.name { font: 600 calc(56px * var(--k))/1.1 var(--f-label); letter-spacing: .3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.meta { margin-top: calc(8px * var(--k)); font: 500 calc(26px * var(--k))/1.2 var(--f-body); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.name { font: 600 calc(52px * var(--k))/1.08 var(--f-label); letter-spacing: .3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta { margin-top: calc(5px * var(--k)); font: 500 calc(24px * var(--k))/1.2 var(--f-body); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .meta b { color: var(--cream); font-weight: 600; }
 .cat { font: 600 calc(21px * var(--k))/1 var(--f-label); text-transform: uppercase; letter-spacing: 1px; padding: 3px 8px; border-radius: 6px; margin-right: 8px; vertical-align: 2px; color: var(--char); }
 .cat-cider { background: var(--cider); } .cat-seltzer { background: var(--seltzer); } .cat-wine { background: var(--wine); }
 
 /* ABV / IBU panel */
-.stats { flex: none; display: flex; align-self: stretch; align-items: center; margin: calc(16px * var(--k)) -14px calc(16px * var(--k)) 0; padding: 0 6px; background: rgba(0, 0, 0, .28); border-radius: 14px; }
+.stats { flex: none; display: flex; align-self: stretch; align-items: center; margin: calc(10px * var(--k)) -14px calc(10px * var(--k)) 0; padding: 0 6px; background: rgba(0, 0, 0, .28); border-radius: 14px; }
 .stat { width: 150px; text-align: center; }
 .stat + .stat { border-left: 2px solid rgba(255, 255, 255, .1); }
-.stat b { display: block; font: 600 calc(44px * var(--k))/1 var(--f-label); letter-spacing: .5px; }
-.stat small { display: block; margin-top: 6px; font: 600 15px/1 var(--f-label); letter-spacing: 2.5px; color: var(--muted); }
+.stat b { display: block; font: 600 calc(40px * var(--k))/1 var(--f-label); letter-spacing: .5px; }
+.stat small { display: block; margin-top: 4px; font: 600 14px/1 var(--f-label); letter-spacing: 2.5px; color: var(--muted); }
 
 /* Starbursts. Just Tapped and Last Call take turns: one pops while the other rests. */
-.burst { flex: none; width: calc(118px * var(--k)); height: calc(118px * var(--k)); margin: -10px 26px -10px 0; display: grid; place-items: center;
+.burst { flex: none; width: calc(106px * var(--k)); height: calc(106px * var(--k)); margin: -12px 26px -12px 0; display: grid; place-items: center;
   clip-path: polygon(50.0% 0.0%, 57.6% 11.7%, 69.1% 3.8%, 71.7% 17.6%, 85.4% 14.6%, 82.4% 28.3%, 96.2% 30.9%, 88.3% 42.4%, 100.0% 50.0%, 88.3% 57.6%, 96.2% 69.1%, 82.4% 71.7%, 85.4% 85.4%, 71.7% 82.4%, 69.1% 96.2%, 57.6% 88.3%, 50.0% 100.0%, 42.4% 88.3%, 30.9% 96.2%, 28.3% 82.4%, 14.6% 85.4%, 17.6% 71.7%, 3.8% 69.1%, 11.7% 57.6%, 0.0% 50.0%, 11.7% 42.4%, 3.8% 30.9%, 17.6% 28.3%, 14.6% 14.6%, 28.3% 17.6%, 30.9% 3.8%, 42.4% 11.7%); transform: rotate(-10deg); animation: pop 2.4s ease-in-out infinite; }
-.burst span { display: block; text-align: center; font: 400 calc(24px * var(--k))/1 var(--f-display); letter-spacing: .5px; text-transform: uppercase; }
+.burst span { display: block; text-align: center; font: 400 calc(22px * var(--k))/1 var(--f-display); letter-spacing: .5px; text-transform: uppercase; }
 .burst-new { background: var(--gold); color: var(--char); }
 .burst-last { background: var(--last); color: var(--last-ink); animation-delay: -1.2s; }
 @keyframes pop {
