@@ -154,8 +154,8 @@
       + '<div class="info"><div class="name">' + esc(b.name) + '</div>'
       + '<div class="meta">' + cat + meta + '</div></div>'
       + burst
-      + '<div class="stats"><div class="stat"><b>' + abv + '</b><small>ABV</small></div>'
-      + '<div class="stat"><b>' + ibu + '</b><small>IBU</small></div></div>'
+      + '<div class="stats"><div class="stat"><b>' + abv + '</b></div>'
+      + '<div class="stat"><b>' + ibu + '</b></div></div>'
       + '</div>';
   }
 
@@ -168,11 +168,12 @@
     var draw = function () {
       $('subhead').innerHTML = esc(data.tap_count) + ' self-pour taps<br>Pay by the ounce';
       emptyEl.hidden = list.length > 0;
+      $('colheads').hidden = list.length === 0;
       tapsEl.hidden = list.length === 0;
       var rowH = (boardEl.clientHeight || 838) / ROWS;
       tapsEl.style.setProperty('--rows', Math.max(1, (pages[pageIndex] || []).length));
       tapsEl.style.setProperty('--rowH', rowH.toFixed(2) + 'px');
-      tapsEl.style.setProperty('--k', Math.min(1.2, rowH / DESIGN_ROW_H).toFixed(3));
+      stage.style.setProperty('--k', Math.min(1.2, rowH / DESIGN_ROW_H).toFixed(3));
       tapsEl.innerHTML = (pages[pageIndex] || []).map(rowHtml).join('');
       // A logo that won't load shows the brewery's initials instead.
       Array.prototype.forEach.call(tapsEl.querySelectorAll('.logo img'), function (img) {

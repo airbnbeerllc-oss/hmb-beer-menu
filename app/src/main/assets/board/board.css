@@ -51,8 +51,17 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
 .pager i.on { background: var(--gold); }
 
 /* ── Beer list ───────────────────── */
-/* Title ends at 122px, footer starts at 988px: equal room above and below the list */
-.board { position: absolute; left: 40px; right: 410px; top: 136px; bottom: 106px; display: flex; align-items: flex-start; }
+/* Column names, lined up with the row columns below */
+.col-heads { position: absolute; left: 40px; right: 410px; top: 152px; height: 26px; display: flex; align-items: center;
+  padding: 0 20px 0 32px; gap: calc(30px * var(--k)); font: 600 17px/1 var(--f-label); letter-spacing: 3px; text-transform: uppercase; color: var(--muted); }
+.h-tap { flex: none; width: calc(70px * var(--k)); text-align: center; }
+.h-logo { flex: none; width: calc(80px * var(--k)); }
+.h-beer { flex: 1; }
+.h-stats { flex: none; display: flex; padding: 0 6px; }
+.h-stats span { width: 150px; text-align: center; }
+
+/* Same room above the column names (from the title) as below the last beer (to the footer) */
+.board { position: absolute; left: 40px; right: 410px; top: 162px; bottom: 100px; display: flex; align-items: flex-start; }
 .taps { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(var(--rows), var(--rowH)); transition: opacity .45s ease; }
 .taps.fade { opacity: 0; }
 .empty { width: 100%; margin-top: 260px; text-align: center; font: 400 64px/1.2 var(--f-display); text-transform: uppercase; color: var(--muted); }
@@ -81,8 +90,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
 .stats { flex: none; display: flex; align-self: stretch; align-items: center; margin: calc(10px * var(--k)) -14px calc(10px * var(--k)) 0; padding: 0 6px; background: rgba(0, 0, 0, .28); border-radius: 14px; }
 .stat { width: 150px; text-align: center; }
 .stat + .stat { border-left: 2px solid rgba(255, 255, 255, .1); }
-.stat b { display: block; font: 600 calc(40px * var(--k))/1 var(--f-label); letter-spacing: .5px; }
-.stat small { display: block; margin-top: 4px; font: 600 14px/1 var(--f-label); letter-spacing: 2.5px; color: var(--muted); }
+.stat b { display: block; font: 600 calc(44px * var(--k))/1 var(--f-label); letter-spacing: .5px; }
 
 /* Starbursts. Just Tapped and Last Call take turns: one pops while the other rests. */
 .burst { flex: none; width: calc(106px * var(--k)); height: calc(106px * var(--k)); margin: -12px 26px -12px 0; display: grid; place-items: center;
