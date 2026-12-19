@@ -61,12 +61,10 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
   --gap: calc(46px * var(--k)); --num: calc(70px * var(--k)); --logo: calc(80px * var(--k));
   position: relative; display: flex; align-items: center; min-width: 0;
   height: calc(var(--rowH) - var(--gap)); margin: calc(var(--gap) / 2) 0;
-  background: var(--card); border-radius: 18px; border-left: 6px solid transparent;
-  padding: 0 34px 0 26px; gap: calc(30px * var(--k));
+  background: var(--card); border-radius: 18px;
+  padding: 0 34px 0 32px; gap: calc(30px * var(--k));
 }
 .tap:nth-child(even) { background: var(--card-2); }
-.tap.is-new { border-left-color: var(--gold); }
-.tap.is-last { border-left-color: var(--last); }
 /* Tap number: plain white, no circle, a little toned down so the beer info leads */
 .num { flex: none; width: var(--num); text-align: center; color: #FFFFFF; opacity: .72; font: 400 calc(44px * var(--k))/1 var(--f-display); letter-spacing: .5px; }
 .logo { flex: none; width: var(--logo); height: var(--logo); border-radius: calc(var(--logo) * .16); background: #fff; overflow: hidden; display: grid; place-items: center; }
