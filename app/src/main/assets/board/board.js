@@ -66,14 +66,32 @@
   }
 
   // ── Fit the 1920x1080 design to the screen ─────────────────
-  var shift = 0;
+  // The TV's size can settle a moment after the page opens, so measure again whenever
+  // anything changes, plus a quick re-check every 2 seconds. Hidden until measured.
+  var shift = 0, lastFit = '';
+  function screenSize() {
+    var vv = window.visualViewport;
+    var w = (vv && vv.width) || window.innerWidth || document.documentElement.clientWidth;
+    var h = (vv && vv.height) || window.innerHeight || document.documentElement.clientHeight;
+    return { w: w, h: h };
+  }
   function fit() {
-    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    var sz = screenSize();
+    if (!sz.w || !sz.h) return;
+    var s = Math.min(sz.w / 1920, sz.h / 1080);
     // Tiny drift every few minutes so nothing burns into the TV.
     var dx = [0, 2, 0, -2][shift % 4], dy = [0, 0, 2, 0][shift % 4];
-    stage.style.transform = 'translate(-50%, -50%) translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
+    var t = 'translate(-50%, -50%) translate(' + dx + 'px,' + dy + 'px) scale(' + s.toFixed(5) + ')';
+    if (t !== lastFit) { stage.style.transform = t; lastFit = t; }
+    if (!stage.classList.contains('ready')) stage.classList.add('ready');
   }
   window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+  window.addEventListener('load', fit);
+  window.addEventListener('pageshow', fit);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  setInterval(fit, 2000);
   setInterval(function () { shift++; fit(); }, 5 * 60e3);
 
   // ── Clock + status ─────────────────────────────────────────

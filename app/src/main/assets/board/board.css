@@ -37,7 +37,9 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
   background: radial-gradient(110% 120% at 70% -15%, #3a2d14 0%, var(--char) 52%);
   color: var(--cream); font-family: var(--f-body);
   overflow: hidden;
+  visibility: hidden;   /* shown by board.js once it has measured the TV */
 }
+.stage.ready { visibility: visible; }
 
 /* ── Title row: BEERADISE · tagline · clock + page dots ── */
 .title-row { position: absolute; left: 40px; right: 410px; top: 18px; height: 104px; display: flex; align-items: center; gap: 30px; }

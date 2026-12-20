@@ -37,8 +37,8 @@
     <!-- If the app gets closed (not by double-Back), reopen it after this many minutes -->
     <integer name="watchdog_minutes">2</integer>
 
-    <!-- Lay the board out as a 1920-pixel-wide screen (leave these alone) -->
-    <bool name="force_page_width">true</bool>
+    <!-- Leave these alone. The board sizes itself to the TV, so the app must not force a page width. -->
+    <bool name="force_page_width">false</bool>
     <integer name="page_width">1920</integer>
     <bool name="desktop_mode">true</bool>
 
