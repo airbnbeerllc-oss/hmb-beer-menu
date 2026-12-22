@@ -23,6 +23,7 @@
   var JUST_TAPPED_DAYS = 7;                                     // same rule as the tap admin
   var OFFLINE_AFTER_MS = 2.5 * 60e3;                            // show "Offline" after this long
   var DESIGN_ROW_H = 838 / 6;                                   // sizes were tuned at 6 per page
+  var SIZE = clampNum(params.size, 50, 110, 100) / 100;         // shrink if the TV crops the edges
 
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('stage'), boardEl = $('board'), tapsEl = $('taps'), emptyEl = $('empty'), pagerEl = $('pager');
@@ -78,7 +79,7 @@
   function fit() {
     var sz = screenSize();
     if (!sz.w || !sz.h) return;
-    var s = Math.min(sz.w / 1920, sz.h / 1080);
+    var s = Math.min(sz.w / 1920, sz.h / 1080) * SIZE;
     // Tiny drift every few minutes so nothing burns into the TV.
     var dx = [0, 2, 0, -2][shift % 4], dy = [0, 0, 2, 0][shift % 4];
     var t = 'translate(-50%, -50%) translate(' + dx + 'px,' + dy + 'px) scale(' + s.toFixed(5) + ')';
@@ -240,6 +241,22 @@
       render(true);
     }, PAGE_SECONDS * 1000);
   }
+
+  // ── Board size (the app's Up/Down remote buttons call this) ──
+  var toastTimer = null;
+  window.HMB = {
+    setSize: function (percent, show) {
+      SIZE = clampNum(percent, 50, 110, 100) / 100;
+      lastFit = '';
+      fit();
+      if (!show) return;
+      var t = $('toast');
+      t.innerHTML = 'Screen size ' + Math.round(SIZE * 100) + '%<small>Up = bigger · Down = smaller</small>';
+      t.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.hidden = true; }, 2500);
+    }
+  };
 
   // ── Start ──────────────────────────────────────────────────
   fit();

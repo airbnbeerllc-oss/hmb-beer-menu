@@ -25,6 +25,10 @@
     <!-- Beers on each page (6 = the approved design; 5 to 8 all look fine) -->
     <integer name="beers_per_page">6</integer>
 
+    <!-- Board size on the TV, in percent. If the TV cuts off the edges, lower it.
+         You can also change it with the remote: Up = bigger, Down = smaller (remembered). -->
+    <integer name="screen_size_percent">100</integer>
+
     <!-- Show each page this long (seconds) -->
     <integer name="page_seconds">7</integer>
 

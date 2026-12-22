@@ -54,6 +54,10 @@ public class MainActivity extends Activity {
     private static final long DOUBLE_BACK_MS = 2_500L;
     /** The beer board page that ships inside the app. */
     private static final String BOARD_PAGE = "file:///android_asset/board/index.html";
+    /** Board size on screen, in percent, set with the remote's Up/Down buttons and remembered. */
+    private static final String PREFS = "beermenu";
+    private static final String KEY_SIZE = "screen_size";
+    private static final int SIZE_MIN = 60, SIZE_MAX = 110, SIZE_STEP = 2;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
 
@@ -109,7 +113,8 @@ public class MainActivity extends Activity {
                 + "#api=" + enc(getString(R.string.data_url).trim())
                 + "&rows=" + getResources().getInteger(R.integer.beers_per_page)
                 + "&seconds=" + getResources().getInteger(R.integer.page_seconds)
-                + "&poll=" + getResources().getInteger(R.integer.update_seconds);
+                + "&poll=" + getResources().getInteger(R.integer.update_seconds)
+                + "&size=" + screenSize();
         menuHost = Uri.parse(getString(R.string.data_url).trim()).getHost();
         refreshMs = Math.max(1, getResources().getInteger(R.integer.refresh_minutes)) * 60_000L;
         retryMs = Math.max(5, getResources().getInteger(R.integer.retry_seconds)) * 1_000L;
@@ -239,7 +244,9 @@ public class MainActivity extends Activity {
                   + "if(m.getAttribute('content')!=='" + content + "'){m.setAttribute('content','" + content + "');}";
         }
 
-        webView.evaluateJavascript("(function(){try{" + setViewport + hideScrollbars + "}catch(e){}})();", null);
+        webView.evaluateJavascript("(function(){try{" + setViewport + hideScrollbars
+                + "if(window.HMB)HMB.setSize(" + screenSize() + ",false);"
+                + "}catch(e){}})();", null);
     }
 
     // ------------------------------------------------------------------
@@ -256,7 +263,7 @@ public class MainActivity extends Activity {
     }
 
     // ------------------------------------------------------------------
-    // Remote control: ignore everything except Back (twice = exit) and volume
+    // Remote control: Up/Down = board size, Back twice = exit, volume works, rest ignored
     // ------------------------------------------------------------------
 
     @Override
@@ -266,12 +273,28 @@ public class MainActivity extends Activity {
             if (event.getAction() == KeyEvent.ACTION_UP) handleBack();
             return true;
         }
+        if (key == KeyEvent.KEYCODE_DPAD_UP || key == KeyEvent.KEYCODE_DPAD_DOWN) {
+            if (event.getAction() == KeyEvent.ACTION_UP) {
+                int size = screenSize() + (key == KeyEvent.KEYCODE_DPAD_UP ? SIZE_STEP : -SIZE_STEP);
+                size = Math.max(SIZE_MIN, Math.min(SIZE_MAX, size));
+                getSharedPreferences(PREFS, MODE_PRIVATE).edit().putInt(KEY_SIZE, size).apply();
+                if (webView != null) webView.evaluateJavascript("window.HMB&&HMB.setSize(" + size + ",true)", null);
+            }
+            return true;
+        }
         if (key == KeyEvent.KEYCODE_VOLUME_UP
                 || key == KeyEvent.KEYCODE_VOLUME_DOWN
                 || key == KeyEvent.KEYCODE_VOLUME_MUTE) {
             return super.dispatchKeyEvent(event);
         }
         return true; // swallow every other button
+    }
+
+    /** Board size in percent: the saved remote setting, or the default from settings.xml. */
+    private int screenSize() {
+        int dflt = getResources().getInteger(R.integer.screen_size_percent);
+        int v = getSharedPreferences(PREFS, MODE_PRIVATE).getInt(KEY_SIZE, dflt);
+        return Math.max(SIZE_MIN, Math.min(SIZE_MAX, v));
     }
 
     private void handleBack() {
